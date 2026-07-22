@@ -13,10 +13,23 @@
 
   let priceMap = {};
   let pinUpdatePending = false;
+  let enabled = true;
+
+  // ── Read enabled state from storage ────────────────────────────────────────
+  chrome.storage.local.get(['enabled'], (r) => {
+    enabled = r.enabled !== false; // default true
+  });
+
+  // Reload whenever the toggle changes so the map re-fetches fresh data
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area !== 'local' || changes.enabled == null) return;
+    window.location.reload();
+  });
 
   // ── Receive price data from inject.js ─────────────────────────────────────────
   window.addEventListener('message', (e) => {
     if (e.source !== window || e.data?.source !== 'otodom-map-prices') return;
+    if (!enabled) return; // toggled off — ignore incoming data
     const incoming = e.data.priceMap ?? {};
     console.log(TAG, `received priceMap: ${Object.keys(incoming).length} entries`);
     Object.assign(priceMap, incoming);

@@ -1,4 +1,4 @@
-The HTM on the map site displays pins on the map in form of
+The HTML on the map site displays pins on the map in form of
 ```html
 <gmp-advanced-marker slot="VyEnES-internal-visible-gmp-advanced-markers" style="touch-action: pan-x pan-y; position: absolute; left: 0px; z-index: 1; transform: translate(-50%, -100%) translate(88px, 10.6667px); will-change: transform; pointer-events: auto; cursor: pointer;" class="yNHHyP-marker-view" aria-label="Cena 2500&nbsp;zł. Kliknij, aby zobaczyć szczegóły ogłoszenia." title="Cena 2500&nbsp;zł. Kliknij, aby zobaczyć szczegóły ogłoszenia." role="button" position="51.10237,17.05152" tabindex="-1"><div><div class="pin pin--visited pin--single pin--precise" id="68088371">2500&nbsp;zł</div></div></gmp-advanced-marker>
 ```

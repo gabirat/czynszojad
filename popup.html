@@ -2,38 +2,16 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Otodom Price Sort</title>
+  <title>Otodom Price Map</title>
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
-  <h1>Otodom Price Sort</h1>
-
-  <div class="row">
-    <label for="enabled">Enable sorting</label>
+  <h1>Otodom Price Map</h1>
+  <label class="toggle-row">
+    <span>Show effective price</span>
     <input type="checkbox" id="enabled">
-  </div>
-
-  <div class="row">
-    <span class="label">Sort direction</span>
-    <div class="radio-group">
-      <label><input type="radio" name="direction" value="asc"> ↑ Cheapest first</label>
-      <label><input type="radio" name="direction" value="desc"> ↓ Most expensive first</label>
-    </div>
-  </div>
-
-  <div class="row">
-    <label for="maxPrice">Max price (PLN)</label>
-    <input type="number" id="maxPrice" min="0" step="100" placeholder="No limit">
-  </div>
-
-  <div class="row">
-    <label for="showBadges">Show price badges</label>
-    <input type="checkbox" id="showBadges">
-  </div>
-
-  <div id="status" class="status">Open an otodom search page to see status.</div>
-
+  </label>
+  <p class="hint">Displays <strong>rent&nbsp;+&nbsp;fees</strong> on map pins.<br>Orange pins have no fee info.</p>
   <script src="popup.js"></script>
 </body>
 </html>
