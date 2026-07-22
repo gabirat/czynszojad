@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Otodom Effective Price Map",
+  "name": "Czynszojad",
   "version": "1.0.0",
-  "description": "Shows the true monthly cost (rent + fees) on otodom.pl map pins. Pins without a rent price are highlighted in orange.",
+  "description": "Wyświetla rzeczywisty koszt miesięczny (czynsz + opłaty) na pinezkach mapy otodom.pl",
   "permissions": ["storage"],
   "host_permissions": ["https://www.otodom.pl/*"],
   "content_scripts": [
