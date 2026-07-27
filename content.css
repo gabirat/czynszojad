@@ -1,0 +1,10 @@
+/* Orange background for map pins where rentPrice is absent.
+   Signals that the displayed price is totalPrice only and the
+   actual cost may be higher once rent is added. */
+.pin.pin--ep-no-rent,
+.pin.pin--ep-no-rent.pin--visited,
+.pin.pin--ep-no-rent.pin--active {
+  background-color: #e56b00 !important;
+  border-color:     #bf5800 !important;
+  color:            #fff    !important;
+}
