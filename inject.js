@@ -18,8 +18,20 @@
     }
   }
 
-  // ── Build id → { effective, hasRent } from API response ───────────────────────
-  function buildPriceMap(data) {
+  // ── Detect Next.js list-data requests (/_next/data/.../pl/wyniki/...) ──────────
+  // When navigating list → map, otodom reuses the already-fetched list response
+  // instead of calling SearchMapPins, so we must tap this source too.
+  function isListDataUrl(url) {
+    try {
+      const p = new URL(url).pathname;
+      return p.includes('/_next/data/') && p.includes('/pl/wyniki/');
+    } catch {
+      return false;
+    }
+  }
+
+  // ── Build id → { effective, hasRent } from SearchMapPins response ─────────────
+  function buildPriceMapFromPins(data) {
     const map = {};
     for (const cluster of (data?.data?.searchMapPins?.items ?? [])) {
       for (const pin of (cluster.items ?? [])) {
@@ -28,11 +40,21 @@
         const total   = ad.totalPrice?.value ?? 0;
         const rent    = ad.rentPrice?.value  ?? null;
         const hasRent = rent != null;
-        map[String(ad.id)] = {
-          effective: total + (hasRent ? rent : 0),
-          hasRent,
-        };
+        map[String(ad.id)] = { effective: total + (hasRent ? rent : 0), hasRent };
       }
+    }
+    return map;
+  }
+
+  // ── Build id → { effective, hasRent } from /_next/data list response ──────────
+  function buildPriceMapFromList(data) {
+    const map = {};
+    for (const item of (data?.pageProps?.data?.searchAds?.items ?? [])) {
+      if (!item?.id) continue;
+      const total   = item.totalPrice?.value ?? 0;
+      const rent    = item.rentPrice?.value  ?? null;
+      const hasRent = rent != null;
+      map[String(item.id)] = { effective: total + (hasRent ? rent : 0), hasRent };
     }
     return map;
   }
@@ -60,19 +82,23 @@
         u.pathname, u.searchParams.get('operationName') ?? '(no operationName param)');
     }
 
-    if (!url || !isMapPinsUrl(url)) return resp;
+    if (!url || (!isMapPinsUrl(url) && !isListDataUrl(url))) return resp;
 
-    console.log(TAG, 'SearchMapPins intercepted:', url);
+    console.log(TAG, 'intercepted:', new URL(url).pathname);
 
     // Clone so the page still gets the original response body
     try {
       const data     = await resp.clone().json();
-      const priceMap = buildPriceMap(data);
+      const priceMap = isMapPinsUrl(url)
+        ? buildPriceMapFromPins(data)
+        : buildPriceMapFromList(data);
       const ids      = Object.keys(priceMap);
-      console.log(TAG, `built priceMap: ${ids.length} pins`, priceMap);
-      window.postMessage({ source: 'otodom-map-prices', priceMap }, '*');
+      console.log(TAG, `built priceMap: ${ids.length} entries`);
+      if (ids.length > 0) {
+        window.postMessage({ source: 'otodom-map-prices', priceMap }, '*');
+      }
     } catch (err) {
-      console.error(TAG, 'failed to parse SearchMapPins response:', err);
+      console.error(TAG, 'failed to parse response:', err);
     }
 
     return resp;
