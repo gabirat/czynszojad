@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Czynszojad",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Wyświetla rzeczywisty koszt miesięczny (czynsz + opłaty) na pinezkach mapy otodom.pl",
   "permissions": ["storage"],
   "host_permissions": ["https://www.otodom.pl/*"],
